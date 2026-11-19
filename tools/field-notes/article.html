@@ -1,0 +1,26 @@
+    <article aria-labelledby="article-title">
+      <header class="fn-masthead">
+        <div class="fn-eyebrow"><a href="index.html">FIELD NOTES</a><span>{{issue}}</span><span class="fn-category">{{category}}</span></div>
+        <h1 id="article-title">{{article_title}}</h1>
+        <p class="fn-subtitle">{{subtitle}}</p>
+        <dl class="fn-meta">
+          <div><dt>Published</dt><dd><time datetime="{{date}}">{{date_label}}</time></dd></div>
+          <div><dt>Geography</dt><dd>{{geography}}</dd></div>
+          <div><dt>Reading time</dt><dd>{{reading_time}} min read</dd></div>
+        </dl>
+      </header>
+      <!-- Article content is generated from the matching content HTML file. -->
+{{body}}
+    </article>
+    <div class="fn-actions">
+      <nav class="fn-article-nav" aria-label="Article navigation">
+        <a href="index.html">All Field Notes</a>
+        {{previous}}
+        {{next}}
+      </nav>
+      <div class="fn-share">
+        <a data-article-link href="{{canonical}}">Permanent link</a>
+        <button class="fn-copy" type="button" data-copy-link hidden>Copy link</button>
+        <span class="fn-copy-status" role="status" aria-live="polite" data-copy-status></span>
+      </div>
+    </div>

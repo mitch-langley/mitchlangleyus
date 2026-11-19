@@ -1,0 +1,79 @@
+{
+  "id": "001-context",
+  "presentation": "static",
+  "data": "001-context.geojson",
+  "title": "Fresno's proposed SEDA expansion and initial development areas",
+  "description": "At Fresno's southeastern edge, the proposed approximately 9,000-acre SEDA planning area includes the two dark South SEDA subareas: East of Temperance and South of Jensen, approximately 2,017 acres combined. Hatched gray shows a portion of Fresno's municipal limits, not its built-up footprint or sphere of influence. Planning boundaries and Briggs Canal are approximately digitized from the City's 2026 map. Streets and municipal limits come from City GIS snapshots.",
+  "overview": "South SEDA consists of East of Temperance and South of Jensen within the larger SEDA planning area. The shaded areas show the 2026 proposal, with approximate digitized boundaries.",
+  "geography": "Fresno, California",
+  "sourceDate": "2026",
+  "retrieved": "2026-11-18",
+  "accuracy": "Approximate boundaries digitized from the published 2026 City map. Context streets and municipal limits are clipped and generalized City GIS snapshots retrieved November 18, 2026. Municipal limits identify jurisdiction, not built-up land or a sphere of influence. This is an editorial geographic comparison, not a parcel or survey map.",
+  "sources": [
+    {"id": "city-map-2026", "title": "City of Fresno, Modified Consolidated Business Park Alternative Map", "url": "https://www.fresno.gov/wp-content/uploads/2026/08/mod-business-park-alt-map.jpg"},
+    {"id": "city-streets", "title": "City of Fresno Streets GIS Hub", "url": "https://services2.arcgis.com/WkBUojyNPhsWOk1W/ArcGIS/rest/services/Streets_GIS_Hub/FeatureServer/40"},
+    {"id": "city-limits", "title": "City of Fresno City Limits GIS Hub", "url": "https://services2.arcgis.com/WkBUojyNPhsWOk1W/ArcGIS/rest/services/City_Limits_GIS_Hub/FeatureServer/10"}
+  ],
+  "legend": [
+    {"kind": "planning", "label": "Overall SEDA planning area", "value": "~9,000 acres"},
+    {"kind": "phase", "label": "South SEDA, within SEDA", "value": "~2,017 acres combined"}
+  ],
+  "areas": [
+    {"id": "seda", "label": "Overall SEDA", "detail": "The approximately 9,000-acre planning area includes South SEDA and the proposed future reserve areas. The outline is digitized from the City's 2026 proposal; it does not identify an adopted entitlement or a surveyed parcel boundary."},
+    {"id": "east-of-temperance", "label": "East of Temperance", "detail": "One of the two initial South SEDA subareas, between Temperance Avenue, Briggs Canal, and Jensen Avenue. The approximately 2,017-acre figure is the combined South SEDA total, not the acreage of this subarea alone."},
+    {"id": "south-of-jensen", "label": "South of Jensen", "detail": "The other initial South SEDA subarea lies south of Jensen Avenue, between Minnewawa and Temperance Avenues, extending to North Avenue. Together with East of Temperance, it forms the approximately 2,017-acre initial area."}
+  ],
+  "static": {
+    "height": 700,
+    "profile": {
+      "width": 680, "height": 520, "padding": 36,
+      "bounds": {"west": -119.742, "east": -119.603, "south": 36.687, "north": 36.794}
+    },
+    "legend": [
+      {"kind": "city", "label": "Fresno municipal limits (portion)"},
+      {"kind": "planning", "label": "Proposed SEDA (~9,000 acres)"},
+      {"kind": "phase", "label": "South SEDA (~2,017 acres)"}
+    ],
+    "labels": [
+      {"text": "Fresno", "at": [-119.720,36.756], "kind": "place"},
+      {"text": ["SEDA", "plan area"], "at": [-119.635,36.763], "kind": "area"},
+      {"text": ["South of", "Jensen"], "at": [-119.689,36.701], "kind": "inside"},
+      {"text": ["East of", "Temperance"], "at": [-119.605,36.7165], "anchor": "end", "kind": "phase", "target": [-119.656,36.717], "leaderOffset": [-128,-5]},
+      {"text": "Temperance Ave", "at": [-119.668,36.751], "rotate": -90, "kind": "road"},
+      {"text": "Jensen Ave", "at": [-119.695,36.711], "kind": "road"},
+      {"text": "North Ave", "at": [-119.689,36.6885], "offset": [0,14], "kind": "road"},
+      {"text": "Kings Canyon", "at": [-119.736,36.7415], "anchor": "start", "kind": "road"},
+      {"text": ["Briggs", "Canal"], "at": [-119.605,36.733], "anchor": "end", "kind": "canal", "target": [-119.653014,36.72069], "leaderOffset": [-78,8]}
+    ]
+  },
+  "profiles": {
+    "wide": {
+      "width": 960, "height": 720, "padding": 48,
+      "bounds": {"west": -119.742, "east": -119.603, "south": 36.687, "north": 36.794},
+      "labels": [
+        {"text": ["Fresno"], "at": [-119.716,36.757], "kind": "place"},
+        {"text": ["SEDA", "planning area"], "at": [-119.640,36.756], "kind": "area"},
+        {"text": ["South of Jensen"], "at": [-119.689,36.6995], "kind": "phase"},
+        {"text": ["East of", "Temperance"], "at": [-119.610,36.7145], "anchor": "end", "kind": "phase", "target": [-119.6585,36.7165]},
+        {"text": ["Temperance Ave"], "at": [-119.667,36.747], "rotate": -90, "kind": "road"},
+        {"text": ["Jensen Ave"], "at": [-119.692,36.7105], "kind": "road"},
+        {"text": ["North Ave"], "at": [-119.688,36.6900], "kind": "road"},
+        {"text": ["Briggs Canal"], "at": [-119.612,36.7245], "anchor": "end", "kind": "canal", "target": [-119.653014,36.72069]}
+      ]
+    },
+    "narrow": {
+      "width": 360, "height": 510, "padding": 22,
+      "bounds": {"west": -119.721, "east": -119.603, "south": 36.686, "north": 36.794},
+      "labels": [
+        {"text": ["Fresno"], "at": [-119.706,36.758], "kind": "place"},
+        {"text": ["SEDA", "planning area"], "at": [-119.641,36.759], "kind": "area"},
+        {"text": ["South of", "Jensen"], "at": [-119.689,36.700], "kind": "phase"},
+        {"text": ["East of", "Temperance"], "at": [-119.6065,36.7145], "anchor": "end", "kind": "phase", "target": [-119.6585,36.7165]},
+        {"text": ["Temperance Ave"], "at": [-119.668,36.746], "rotate": -90, "kind": "road"},
+        {"text": ["Jensen Ave"], "at": [-119.692,36.712], "kind": "road"},
+        {"text": ["North Ave"], "at": [-119.688,36.689], "kind": "road"},
+        {"text": ["Briggs Canal"], "at": [-119.6065,36.728], "anchor": "end", "kind": "canal", "target": [-119.653014,36.72069]}
+      ]
+    }
+  }
+}

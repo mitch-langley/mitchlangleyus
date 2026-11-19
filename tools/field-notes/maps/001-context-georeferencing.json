@@ -1,0 +1,197 @@
+{
+  "method": "First-order affine fit to street-centerline intersections. Pixel vertices follow the center of the published boundary strokes. All derived boundaries are approximate.",
+  "workingCRS": "EPSG:2228",
+  "outputCRS": "EPSG:4326",
+  "controlPoints": [
+    {
+      "roads": [
+        "Minnewawa",
+        "North"
+      ],
+      "pixel": [
+        174,
+        1439
+      ],
+      "longitudeLatitude": [
+        -119.708962795078,
+        36.6928223720656
+      ],
+      "projected": [
+        6353810.704603825,
+        2136100.934657184
+      ],
+      "residualMeters": 11.21
+    },
+    {
+      "roads": [
+        "Temperance",
+        "North"
+      ],
+      "pixel": [
+        726,
+        1446
+      ],
+      "longitudeLatitude": [
+        -119.663921588408,
+        36.6928626541727
+      ],
+      "projected": [
+        6367015.912411309,
+        2136021.214031755
+      ],
+      "residualMeters": 16.12
+    },
+    {
+      "roads": [
+        "Temperance",
+        "Jensen"
+      ],
+      "pixel": [
+        727,
+        1238
+      ],
+      "longitudeLatitude": [
+        -119.664071108992,
+        36.7074995246875
+      ],
+      "projected": [
+        6367008.9215378035,
+        2141350.081190864
+      ],
+      "residualMeters": 6.15
+    },
+    {
+      "roads": [
+        "Highland",
+        "Jensen"
+      ],
+      "pixel": [
+        1171,
+        1253
+      ],
+      "longitudeLatitude": [
+        -119.627946320512,
+        36.7066993940889
+      ],
+      "projected": [
+        6377596.043764249,
+        2140987.5636579115
+      ],
+      "residualMeters": 10.44
+    },
+    {
+      "roads": [
+        "Temperance",
+        "Shields"
+      ],
+      "pixel": [
+        732,
+        230
+      ],
+      "longitudeLatitude": [
+        -119.664027354353,
+        36.7793969371849
+      ],
+      "projected": [
+        6367202.723925397,
+        2167524.526791419
+      ],
+      "residualMeters": 16.18
+    },
+    {
+      "roads": [
+        "Highland",
+        "Shields"
+      ],
+      "pixel": [
+        1178,
+        232
+      ],
+      "longitudeLatitude": [
+        -119.627937717182,
+        36.7792984203802
+      ],
+      "projected": [
+        6377771.376709507,
+        2167417.5711129624
+      ],
+      "residualMeters": 17.12
+    },
+    {
+      "roads": [
+        "Highland",
+        "Butler"
+      ],
+      "pixel": [
+        1174,
+        948
+      ],
+      "longitudeLatitude": [
+        -119.627926948075,
+        36.7284604351954
+      ],
+      "projected": [
+        6377653.520082673,
+        2148909.69720677
+      ],
+      "residualMeters": 17.43
+    },
+    {
+      "roads": [
+        "McCall",
+        "Butler"
+      ],
+      "pixel": [
+        1387,
+        950
+      ],
+      "longitudeLatitude": [
+        -119.610065632278,
+        36.7283201909728
+      ],
+      "projected": [
+        6382887.358873538,
+        2148824.904795808
+      ],
+      "residualMeters": 28.6
+    }
+  ],
+  "affinePixelToStatePlaneFeet": [
+    [
+      23.887852578447255,
+      0.02858454327916381
+    ],
+    [
+      -0.019591299896092096,
+      -25.91814137796473
+    ],
+    [
+      6349682.164976456,
+      2173428.931762442
+    ]
+  ],
+  "controlRMSEMeters": 16.62,
+  "maxControlResidualMeters": 28.6,
+  "olderGISComparisonIntersectionOverUnion": 0.98498,
+  "olderGISMetadataAcreage": 8770,
+  "publishedLabelsAcres": {
+    "seda": "approximately 9,000",
+    "south-seda": "approximately 2,017"
+  },
+  "notes": "The 2022 GIS polygon is a comparison, not the source of the 2026 boundaries. Control residuals do not measure total boundary accuracy. Published acreage is not calculated from the digitized geometry. No boundaries were adjusted to force published acreage.",
+  "sourceSHA256": {
+    "fresno-2026-proposed-land-use.jpg": "50367af1b11e64de2d2ff37bbf0347e5ac8055fe0668849cba3bc510849764fe",
+    "fresno-city-limits-metadata.json": "cc0d585d14ebbabf0cee1450ca6bc4fccacfbad3440ae3c88050a2fa0b922c33",
+    "fresno-city-limits.geojson": "56f142dd86d4759ce3b21024d5cd8c291832dd1fb777ef2d34ee1a7688a966c6",
+    "fresno-context-streets.geojson": "0e1715935583c1d7d7199d5aa0b4ad00650f9553ff5894cab92806d7d2cd0de4",
+    "fresno-digitization.json": "721a27dc1618bd6311ce4a5fdbbd8b76a9ed7868aa236aa73b7b98e9c9f3f9a8",
+    "fresno-planning-metadata.json": "65707d8e9823f83e27edde407ea293b33f16db11b7bb2fb53ab32d1daaa2e704",
+    "fresno-seda-2022-city.geojson": "3f84777afc447ef55105ed5d01df2531cf6ab669ad82d3c6b5a8c92112a766af",
+    "fresno-streets-metadata.json": "628830d8eb7e818126f12bb835c06c515a4c3e50456d6163edfbe4570718e6e9"
+  },
+  "geometryChecks": {
+    "valid": true,
+    "subareasWithinPlanningBoundary": true,
+    "simplification": "No simplification of digitized planning or phase boundaries; 20 ft city context, 10 ft streets."
+  }
+}

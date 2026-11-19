@@ -51,6 +51,7 @@ env/
 .ruff_cache/
 /scripts/
 /tests/
+/tools/
 assets/other/tools/
 assets/other/.route-cache/
 
