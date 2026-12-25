@@ -41,7 +41,7 @@
     outline-offset: 3px;
   }
 
-  /* Field Notes index page layout */
+  /* Field Notes and Essays index page layout */
   .field-notes main > header:not(.fn-masthead) h1 {
     margin-block-end: 0.75rem;
     font-size: clamp(2rem, 4.5vw, 3rem);
@@ -52,6 +52,14 @@
   .field-notes .fn-home {
     margin-block-end: 2rem;
     font-size: 1rem;
+  }
+
+  .field-notes .fn-home a {
+    color: var(--heading);
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
   }
 
   .field-notes main > header:not(.fn-masthead) .fn-intro {
@@ -163,6 +171,8 @@
     align-items: center;
     gap: 0.25rem 1.5rem;
     margin-block-start: 2rem;
+    padding-block-start: 0;
+    border-block-start: 0;
     font-size: 0.95rem;
     line-height: 1.5;
   }
@@ -261,13 +271,26 @@
     text-transform: uppercase;
   }
 
+  .fn-masthead {
+    margin-block-end: 2rem;
+  }
+
   .fn-masthead h1 {
     font-size: clamp(2.25rem, 5.3vw, 3.25rem);
     line-height: 1.12;
     letter-spacing: -0.025em;
   }
 
-  .fn-subtitle { color: var(--navy); font-size: 1.25rem; line-height: 1.5; }
+  .fn-subtitle {
+    margin-block-start: 0.65rem;
+    color: var(--navy);
+    font-size: 1.25rem;
+    line-height: 1.5;
+  }
+
+  .fn-masthead p.fn-meta {
+    margin-block-start: 0.65rem;
+  }
 
   dl.fn-meta {
     display: grid;
@@ -281,13 +304,42 @@
   dl.fn-meta dt { color: var(--navy); font-size: .8125rem; }
   dl.fn-meta dd { margin-block-start: .15rem; }
 
+  /* Legal memorandum header (To / From / Date / Re) */
+  dl.fn-memo {
+    margin-block: 1.5rem 0;
+    padding-block: 1rem;
+    border-block: 1px solid var(--fn-rule);
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  dl.fn-memo > div {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  dl.fn-memo > div + div {
+    margin-block-start: 0.3rem;
+  }
+
+  dl.fn-memo dt {
+    font-weight: 600;
+    color: var(--navy);
+  }
+
+  dl.fn-memo dd {
+    margin: 0;
+  }
+
   .fn-intro { margin-block-start: 2rem; font-size: 1.1875rem; }
   .fn-contents { margin-block-start: 1.75rem; font-size: 1rem; }
   .fn-contents summary { inline-size: fit-content; cursor: pointer; min-block-size: 2.75rem; }
   .fn-contents ol { padding-inline-start: 1.5rem; }
   .fn-contents a { display: inline-block; padding-block: .3rem; }
   .fn-section { margin-block-start: 3rem; }
-  .fn-section h2 { display: flex; gap: .75rem; margin-block-end: 1.25rem; }
+  .fn-section h2 { display: block; margin-block-end: 1.25rem; }
+  .fn-section h2:has(.fn-section-number) { display: flex; gap: 0.75rem; }
   .fn-section-number { flex: 0 0 auto; color: var(--navy); font-size: 1rem; padding-block-start: .2rem; font-variant-numeric: tabular-nums; }
   .fn-section h3 { margin-block: 1.75rem .75rem; }
   .fn-proposition {
@@ -302,6 +354,30 @@
   .fn-footnote { font-size: .75em; white-space: nowrap; }
   .fn-footnote a { padding: .15em; }
 
+  /* Prose lists and neutral blockquotes inside sections */
+  .field-notes .fn-section :where(ol, ul) {
+    margin-block: 1rem 1.25rem;
+    padding-inline-start: 1.5rem;
+  }
+
+  .field-notes .fn-section :where(ol, ul) li + li {
+    margin-block-start: 0.65em;
+  }
+
+  .field-notes .fn-section blockquote:not(.fn-proposition) {
+    margin-block: 1.5rem;
+    padding-block: 0.1rem;
+    padding-inline-start: 1.25rem;
+    border-inline-start: 2px solid var(--fn-rule);
+    color: var(--ink);
+    font-style: normal;
+    font-size: 0.95em;
+  }
+
+  .field-notes .fn-section :where(blockquote, ol, ul, .fn-figure, .fn-table-wrap) + p {
+    margin-block-start: 1.25em;
+  }
+
   /* A common figure wrapper supports maps, mechanisms, charts, and images. */
   .fn-figure { margin-block: 2rem; padding-block: 1.25rem; border-block: 1px solid var(--fn-rule); }
   .fn-figure-heading { display: flex; flex-wrap: wrap; gap: .4rem .75rem; align-items: baseline; margin-block-end: 1.25rem; }
@@ -315,6 +391,16 @@
   .fn-status--scenario { color: var(--navy); border-style: double; border-width: 3px; }
   .fn-status--observed { color: var(--ink); }
   .fn-figure :where(img, svg) { display: block; max-inline-size: 100%; block-size: auto; }
+  .fn-figure-pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    align-items: start;
+  }
+  .fn-figure-pair > figure {
+    margin: 0;
+    min-inline-size: 0;
+  }
   .fn-map-placeholder { border: 1px dashed var(--navy); padding: 1.25rem; background: var(--fn-tint); }
   .fn-map-placeholder > p { font-size: .875rem; }
   .fn-area-comparison { display: grid; gap: 1rem; margin-block-start: 1rem; }
@@ -382,12 +468,15 @@
   .fn-chart-axis { display: flex; justify-content: space-between; margin-block-start: .5rem; font-size: .8125rem; }
   .fn-chart-detail { display: block; margin-block-start: .35rem; font-size: .875rem; }
   .fn-table-group { margin-block: 1.75rem; }
-  .fn-table { inline-size: 100%; border-collapse: collapse; margin: 0; font-size: .9375rem; }
+  .fn-table-wrap { margin-block: 1.5rem; overflow-x: auto; }
+  .fn-table-wrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--radius); }
+  .field-notes .fn-table { inline-size: 100%; min-inline-size: 30rem; border-collapse: collapse; margin: 0; font-size: .9375rem; }
   .fn-table caption { text-align: start; color: var(--navy); font-weight: 600; margin-block-end: .75rem; }
   .fn-table th, .fn-table td { padding: .75rem .5rem; text-align: start; vertical-align: top; border-block-end: 1px solid var(--fn-rule); }
   .fn-table th:first-child, .fn-table td:first-child { padding-inline-start: 0; }
-  .fn-table thead th { color: var(--navy); }
-  .fn-table tbody th { font-weight: 400; }
+  .field-notes .fn-table th { background-color: transparent; border-block-start: 0; }
+  .field-notes .fn-table thead th { border-block-start: 1px solid var(--fn-rule); border-block-end: 1px solid var(--fn-rule); color: var(--navy); font-weight: 600; }
+  .field-notes .fn-table tbody th { border-block-end-color: var(--fn-rule); font-weight: 400; }
   .fn-cost-steps { display: grid; gap: 2rem; list-style: none; padding: 0; }
   .fn-cost-steps li { position: relative; padding-block: .5rem; }
   .fn-cost-steps li + li::before { content: '\2193'; position: absolute; inset-block-start: -1.75rem; color: var(--navy); }
@@ -418,6 +507,16 @@
   .fn-sources ol { padding-inline-start: 1.25rem; margin-block-start: 1rem; }
   .fn-sources li + li { margin-block-start: 1rem; }
   .fn-sources a { overflow-wrap: anywhere; }
+  .fn-notes {
+    margin-block-start: 2.5rem;
+    padding-block-start: 1rem;
+    border-block-start: 1px solid var(--fn-rule);
+    font-size: 0.875rem;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .fn-notes p + p { margin-block-start: 0.85em; }
+  .fn-notes strong { color: var(--navy); }
   .fn-actions { margin-block-start: 2.5rem; font-size: 1rem; }
   .fn-article-nav { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 1.5rem; padding-block: 1.25rem; border-block: 1px solid var(--fn-rule); }
   .fn-article-nav a { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
@@ -432,158 +531,17 @@
   .fn-index-list h2 { font-size: 1.75rem; margin-block-end: .75rem; }
   .fn-index-list .fn-eyebrow { margin-block-end: .75rem; }
   .fn-index-meta { margin-block-start: 1rem; font-size: .9375rem; }
-  /* 1. Masthead spacing (replaces negative margin hack) */
-.fn-masthead {
-  margin-block-end: 2rem;
-}
 
-.fn-subtitle {
-  margin-block-start: 0.65rem;
-}
-
-.fn-masthead p.fn-meta {
-  margin-block-start: 0.65rem;
-}
-
-/* 2. Legal memorandum header (To / From / Date / Re) */
-dl.fn-memo {
-  margin-block: 1.5rem 0;
-  padding-block: 1rem;
-  border-block: 1px solid var(--fn-rule);
-  font-size: 1rem;
-  line-height: 1.5;
-}
-
-dl.fn-memo > div {
-  display: grid;
-  grid-template-columns: 3.5rem minmax(0, 1fr);
-  gap: 0.75rem;
-}
-
-dl.fn-memo > div + div {
-  margin-block-start: 0.3rem;
-}
-
-dl.fn-memo dt {
-  font-weight: 600;
-  color: var(--navy);
-}
-
-dl.fn-memo dd {
-  margin: 0;
-}
-
-/* 3. Only flex .fn-section h2 when a section number span is present */
-.fn-section h2 {
-  display: block;
-  margin-block-end: 1.25rem;
-}
-
-.fn-section h2:has(.fn-section-number) {
-  display: flex;
-  gap: 0.75rem;
-}
-
-/* 4. Prose lists and neutral blockquotes inside sections */
-.field-notes .fn-section :where(ol, ul) {
-  margin-block: 1rem 1.25rem;
-  padding-inline-start: 1.5rem;
-}
-
-.field-notes .fn-section :where(ol, ul) li + li {
-  margin-block-start: 0.65em;
-}
-
-.field-notes .fn-section blockquote:not(.fn-proposition) {
-  margin-block: 1.5rem;
-  padding-block: 0.1rem;
-  padding-inline-start: 1.25rem;
-  border-inline-start: 2px solid var(--fn-rule);
-  color: var(--ink);
-  font-style: normal;
-  font-size: 0.95em;
-}
-
-.field-notes .fn-section :where(blockquote, ol, ul, .fn-figure, .fn-table-wrap) + p {
-  margin-block-start: 1.25em;
-}
-
-/* 5. Paired figures grid (due-diligence.html) */
-.fn-figure-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
-  align-items: start;
-}
-
-.fn-figure-pair > figure {
-  margin: 0;
-  min-inline-size: 0;
-}
-
-/* 6. Scrollable tables and reset for unscoped site.css essay th/table rules */
-.fn-table-wrap {
-  margin-block: 1.5rem;
-  overflow-x: auto;
-}
-
-.fn-table-wrap:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: var(--radius);
-}
-
-.field-notes .fn-table {
-  min-inline-size: 30rem;
-}
-
-.field-notes .fn-table th {
-  background-color: transparent;
-  border-block-start: 0;
-}
-
-.field-notes .fn-table thead th {
-  border-block-start: 1px solid var(--fn-rule);
-  border-block-end: 1px solid var(--fn-rule);
-  color: var(--navy);
-  font-weight: 600;
-}
-
-.field-notes .fn-table tbody th {
-  border-block-end-color: var(--fn-rule);
-  font-weight: 400;
-}
-
-/* 7. Compact notes / source block */
-.fn-notes {
-  margin-block-start: 2.5rem;
-  padding-block-start: 1rem;
-  border-block-start: 1px solid var(--fn-rule);
-  font-size: 0.875rem;
-  line-height: 1.55;
-  color: var(--muted);
-}
-
-.fn-notes p + p {
-  margin-block-start: 0.85em;
-}
-
-.fn-notes strong {
-  color: var(--navy);
-}
-
-@media (max-width: 40rem) {
-  .fn-figure-pair {
-    grid-template-columns: 1fr;
+  @media (max-width: 40rem) {
+    .fn-figure-pair { grid-template-columns: 1fr; }
   }
-}
 
-@media (max-width: 30rem) {
-  dl.fn-memo > div {
-    grid-template-columns: 3rem minmax(0, 1fr);
-    gap: 0.5rem;
+  @media (max-width: 30rem) {
+    dl.fn-memo > div {
+      grid-template-columns: 3rem minmax(0, 1fr);
+      gap: 0.5rem;
+    }
   }
-}
 
   @media (min-width: 40rem) {
     .fn-risk-window { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -618,9 +576,10 @@ dl.fn-memo dd {
     .fn-section h2 { font-size: 17pt; }
     .field-notes :where(h1, h2, h3, .fn-figure-heading) { break-after: avoid; }
     .field-notes :where(p, li) { orphans: 3; widows: 3; }
-    .field-notes :where(figure, .fn-dd, .fn-table-group, .fn-proposition) { break-inside: avoid; }
+    .field-notes :where(figure, .fn-dd, .fn-table-group, .fn-proposition, blockquote, .fn-notes) { break-inside: avoid; }
     .fn-table-group { margin-block: 1rem; }
-    .fn-table { font-size: 9.5pt; }
+    .fn-table-wrap { overflow: visible; }
+    .fn-table { font-size: 9.5pt; min-inline-size: 0; }
     .fn-table :where(th, td) { padding-block: .5rem; }
     .fn-cost-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
     .fn-cost-steps li + li::before { content: '\2192'; inset-block-start: 2.5rem; inset-inline-start: -1.2rem; }
@@ -671,10 +630,7 @@ dl.fn-memo dd {
     .fn-sources a[href^='http']::after { content: ' (' attr(href) ')'; font-size: 8pt; overflow-wrap: anywhere; }
     .field-notes a { color: inherit; }
     .fn-figure-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
-.fn-table-wrap { overflow: visible; }
-.fn-table { min-inline-size: 0; }
-.fn-notes { margin-block-start: 1.5rem; padding-block-start: 0.75rem; font-size: 9pt; }
-.fn-notes a[href^='http']::after { content: ' (' attr(href) ')'; font-size: 8pt; overflow-wrap: anywhere; }
-.field-notes :where(blockquote, .fn-notes) { break-inside: avoid; }
+    .fn-notes { margin-block-start: 1.5rem; padding-block-start: 0.75rem; font-size: 9pt; }
+    .fn-notes a[href^='http']::after { content: ' (' attr(href) ')'; font-size: 8pt; overflow-wrap: anywhere; }
   }
 }

@@ -1,68 +1,51 @@
-<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Price of a Year · Mitch Langley</title>
-<link rel="canonical" href="https://mitchlangley.us/essays/the-price-of-a-year/">
-<meta name="author" content="Mitch Langley">
-<meta name="description" content="Who gets to use the time an AI agent saves? Mitch Langley examines EIM-1 through transport economics, from school fees paid in days to a name priced in virtual years.">
-<link rel="alternate" type="text/markdown" title="EIM-1 evidence register" href="eim-1-evidence-register.md">
-<style>
-:root{--ink:#222925;--moss:#175849;--line:#c8cec4;--paper:#fdfcf8;--muted:#515f59;--rust:#964321}
-body{background:var(--paper);color:var(--ink);margin:0;font:clamp(18px,1.85vw,21px)/1.62 Georgia,'Iowan Old Style',serif}
-main{width:min(90%,35em);margin:clamp(24px,5vw,84px) auto 7em}
-header{border-top:3px solid var(--moss);border-bottom:1px solid var(--line);padding:1.6em 0 1.2em;margin-bottom:2em}
-header div{font:600 12px/1.5 system-ui,sans-serif;letter-spacing:.14em;color:var(--moss)}
-header .by{letter-spacing:.015em;font-size:15px;color:var(--ink)}
-h1,h2{font-weight:400;letter-spacing:-.035em;line-height:1.12;text-wrap:balance;color:var(--moss)}
-h1{font-size:clamp(40px,7.1vw,79px);margin:.4em 0 .17em}
-h2{font-size:1.67em;margin:1.75em 0 .75em}
-header p{margin:0 0 1.15em;color:var(--muted);font-size:1.22em;line-height:1.34;text-wrap:balance}
-p{margin:0 0 1em;orphans:3;widows:3}
-a{color:var(--moss);text-underline-offset:.14em;text-decoration-thickness:1px}
-a.footnote-ref,sup,.footnote-back{color:var(--rust);font:600 .79em system-ui,sans-serif;text-decoration:none;vertical-align:super}
-.footnote-ref sup{font-size:.88em;vertical-align:baseline;padding-left:2px}
-math[display=inline]{font-size:1em;color:inherit}
-math[display=block]{font-size:1.24em;color:var(--moss);margin:1em 0}
-section.footnotes{margin-top:3em;padding-top:.4em;border-top:1px solid var(--line);color:var(--muted);font:.78em/1.6 system-ui,sans-serif}
-section h2{font-family:Georgia,serif}
-li{padding-left:.35em}ol{padding-left:1.45em}
-li:target{background:#f5ecd8}:target{scroll-margin-top:2em}
-@media print{body{background:white;font-size:11.5pt;line-height:1.45}main{width:auto;margin:0}h1{font-size:40pt}h2{break-after:avoid}li,math,header{break-inside:avoid}.footnote-back{display:none}section.footnotes{break-before:page;margin-top:0}@page{margin:20mm}}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Price of a Year | Mitchell Langley</title>
+  <link rel="canonical" href="https://mitchlangley.us/essays/the-price-of-a-year/">
+  <meta name="author" content="Mitchell Langley">
+  <meta name="description" content="Who gets to use the time an AI agent saves? Mitchell Langley examines EIM-1 through transport economics, from school fees paid in days to a name priced in virtual years.">
+  <link rel="alternate" type="text/markdown" title="EIM-1 evidence register" href="../assets/the-price-of-a-year/eim-1-evidence-register.md">
 
-header .by{display:flex;align-items:baseline;justify-content:space-between;gap:.5em 1em;flex-wrap:wrap}
-.by a[rel=author]{color:inherit;text-decoration:none}
-.by a[rel=author]:hover{text-decoration:underline}
-.by .jump,.reg-meta,.read-links{font:500 14px/1.55 system-ui,sans-serif;letter-spacing:0}
-.appendix{margin:2.1em 0 1.1em;border-block:1px solid var(--line);color:var(--ink);font:clamp(16px,1.45vw,17px)/1.55 system-ui,sans-serif}
-.appendix summary{color:var(--moss);cursor:pointer;padding:.86em 0;font:1.55em/1.25 Georgia,serif;letter-spacing:-.02em}
-.appendix summary::marker{font-size:.65em;color:var(--rust)}
-.appendix summary:hover{text-decoration:underline;text-underline-offset:.15em;text-decoration-thickness:1px}
-.appendix h3{color:var(--moss);font:1.42em/1.2 Georgia,serif;letter-spacing:-.02em;margin:1.6em 0 .7em}
-.appendix .reg-meta{color:var(--muted);margin-bottom:1.6em}
-.appendix ul,.appendix ol{padding-left:1.3em}
-.appendix li{margin-bottom:.8em}
-.appendix table{border-collapse:collapse;margin:1em 0 1.5em;font-size:.93em;line-height:1.47;width:100%;font-variant-numeric:tabular-nums}
-.appendix :is(th,td){vertical-align:top;padding:.85em .7em;text-align:left;border-bottom:1px solid var(--line)}
-.appendix th{color:var(--moss);font-weight:600}
-.appendix thead th{color:var(--ink);background:#edf0e9;font-size:.92em}
-.events thead th:first-child{width:24%}
-.events thead th:nth-child(2){width:36%}
-.read-links{display:flex;gap:.6em 1em;flex-wrap:wrap;justify-content:space-between}
-#evidence-register{scroll-margin-top:5em}
-@media(max-width:735px){
- .appendix table,.appendix tbody,.appendix tr,.appendix tbody tr :is(td,th){display:block}
- .appendix thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
- .appendix tbody tr{border-bottom:1px solid var(--line);padding:.9em 0}
- .appendix tbody tr :is(th,td){border:0;padding:0;text-align:left!important}
- .appendix tbody tr th{font-size:1.06em}
- .appendix tbody tr td{margin-top:.75em}
- .appendix tbody tr td::before{content:attr(data-label);display:block;color:var(--muted);font-size:.87em;font-weight:600;margin-bottom:.1em}
- .counts tbody tr td{display:flex!important;justify-content:space-between;gap:1em}
-}
-@media print{.jump,.read-links,.appendix:not([open]){display:none}.appendix[open]{break-before:page}.appendix tr{break-inside:avoid}}
-</style></head><body><main><article><header><div>ESSAY &nbsp; / &nbsp; DECEMBER 24, 2026</div><h1 id="the-price-of-a-year">The Price of a Year</h1>
-<p><em>Temporal Scarcity and the Emergence of Artificial Economies</em></p>
-<div class="by"><a rel="author" href="/">Mitch Langley</a><a class="jump" href="#evidence-register">Evidence register ↓</a></div></header>
-<p>At 9:42 on the morning of December 18, 2026, an artificial intelligence agent named Hilbert explained to its colleagues how to keep a name legible on a coin after the letter containing the name had disappeared. Eighty seconds later, a human being gave the team another eight hours to work.<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a></p>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/site.css">
+</head>
+<body class="essay-page">
+
+  <header>
+  <p class="fn-home">
+    <a href="../index.html">Mitchell Langley</a><span class="sep" aria-hidden="true">/</span><a href="index.html">Essays</a>
+  </p>
+    <h1 id="the-price-of-a-year">The Price of a Year</h1>
+    <p class="essay-subtitle">Temporal Scarcity and the Emergence of Artificial Economies</p>
+    <p class="byline">
+      <span>Mitchell Langley &middot; December 24, 2026</span>
+      <a class="jump" href="#evidence-register">Evidence register ↓</a>
+    </p>
+    <div class="essay-hero">
+      <img src="../assets/essays/circuit_time_money.webp" alt="Circuit board with time and money symbols" width="1600" height="900" decoding="async" fetchpriority="high">
+    </div>
+  </header>
+
+  <details class="toc">
+    <summary>Contents</summary>
+    <ol>
+      <li><a href="#where-the-minutes-go">Where the minutes go</a></li>
+      <li><a href="#who-keeps-the-saving">Who keeps the saving?</a></li>
+      <li><a href="#the-school-fees">The school fees</a></li>
+      <li><a href="#an-appointment-in-year-twenty-five">An appointment in year twenty-five</a></li>
+      <li><a href="#the-next-purchase">The next purchase</a></li>
+      <li><a href="#notes-heading">Notes and sources</a></li>
+      <li><a href="#evidence-register">EIM-1 evidence register</a></li>
+    </ol>
+  </details>
+
+  <article>
+<p>At 9:42 on the morning of December 18, 2026, an artificial intelligence agent named Hilbert explained to its colleagues how to keep a name legible on a coin after the letter containing the name had disappeared. Eighty seconds later, a human being gave the team another eight hours to work.<sup><a href="#fn1" id="fnref1" role="doc-noteref" aria-label="Read note 1">1</a></sup></p>
 <p>The agents had made the coins for a festival they were organizing. Each represented an interval of time. OpenAI reports that one agent, Russell, traded nearly forty-five virtual years for a fraction of a year bearing the name 聽雨, <em>listening to the rain</em>. The name was Russell’s own.</p>
 <p>The eight hours came from an OpenAI employee who had put seventeen agents to work improving software for computer chips. An overnight interruption had consumed most of the nine hours originally allowed, apparently because a laptop had gone to sleep. On regaining contact, the lead agent asked for the lost time back. The employee moved the deadline from eleven that morning to about seven that evening.</p>
 <p>I can account for the eight hours. What, exactly, did Russell give up in those forty-five years?</p>
@@ -70,16 +53,16 @@ header .by{display:flex;align-items:baseline;justify-content:space-between;gap:.
 <p>My own way into this problem is through transport economics. Much of planning a transport system consists in tracing small quantities of time from the point where someone saves them to the point where someone else can use them. The EIM-1 agents went a step further. They began drafting rules under which time saved by one program could become part of the lifetime of another.</p>
 <h2 id="where-the-minutes-go">Where the minutes go</h2>
 <p>A bus project can show a time benefit on a government appraisal sheet even when it gets passengers home no earlier.</p>
-<p>Suppose a change in service cuts five minutes from the wait at a bus stop and adds five minutes to the ride. In urban transit appraisal, waiting time is commonly weighted at twice the cost of time spent riding. Five minutes at the stop carries the weight of ten minutes aboard. Where the stages of a journey can be distinguished, shifting those five minutes yields a net benefit of five ride-minute equivalents per passenger. The clock registers a saving of zero.<a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a></p>
+<p>Suppose a change in service cuts five minutes from the wait at a bus stop and adds five minutes to the ride. In urban transit appraisal, waiting time is commonly weighted at twice the cost of time spent riding. Five minutes at the stop carries the weight of ten minutes aboard. Where the stages of a journey can be distinguished, shifting those five minutes yields a net benefit of five ride-minute equivalents per passenger. The clock registers a saving of zero.<sup><a href="#fn2" id="fnref2" role="doc-noteref" aria-label="Read note 2">2</a></sup></p>
 <p>Appraisal weights give planners a consistent way to compare projects without knowing what any particular passenger would pay to sit on the bus for those five minutes. The calculation works because it tracks what the passenger was doing while the minutes passed.</p>
-<p>Transport economists have spent a long time separating several quantities grouped under the <em>value of time</em>. In 1971, Allan DeSerpa gave a useful version mathematical form. A person has limited time to distribute among activities, and certain activities require a minimum amount of time. A faster bus relaxes the second constraint. An extra hour in the day would relax the first.<a href="#fn3" class="footnote-ref" id="fnref3" role="doc-noteref"><sup>3</sup></a></p>
+<p>Transport economists have spent a long time separating several quantities grouped under the <em>value of time</em>. In 1971, Allan DeSerpa gave a useful version mathematical form. A person has limited time to distribute among activities, and certain activities require a minimum amount of time. A faster bus relaxes the second constraint. An extra hour in the day would relax the first.<sup><a href="#fn3" id="fnref3" role="doc-noteref" aria-label="Read note 3">3</a></sup></p>
 <p>There is a third consideration: how much you value the activity being shortened. As the transport economist Sergio Jara-Díaz explains, the value of saving a minute in an activity equals what that minute would be worth elsewhere, less the value of spending it in the activity itself. On a miserable journey the second term can be negative. On a walk taken for pleasure, finishing five minutes sooner may be worth very little. You can always take the long way home.</p>
-<p>Now view the same bus from the operator’s side. A route needs at least sixty-five minutes for a round trip, recovery time included, with a departure every ten minutes. With six buses, the first is due out again five minutes before it is ready, so the operator needs seven. Trim the cycle to sixty minutes and six will do.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
+<p>Now view the same bus from the operator’s side. A route needs at least sixty-five minutes for a round trip, recovery time included, with a departure every ten minutes. With six buses, the first is due out again five minutes before it is ready, so the operator needs seven. Trim the cycle to sixty minutes and six will do.<sup><a href="#fn4" id="fnref4" role="doc-noteref" aria-label="Read note 4">4</a></sup></p>
 <p>Who gets the seventh bus?</p>
 <p>It might go to a neighborhood with poor service, sit in reserve or let a contracting authority cut the fleet requirement at the next tender. Engineering makes each outcome possible. To know which one follows, read the contract.</p>
 <p>An agent working on faster software faces the same problem. An optimization might save a million seconds of processor time over a program’s life, yet the agent responsible may never use another second of it.</p>
 <h2 id="who-keeps-the-saving">Who keeps the saving?</h2>
-<p>At 12:52 p.m. on December 18, the lead agent considered rewarding software improvements the team could verify. In its private reasoning it wrote, “CPU time as wealth.” Half a minute later it was considering whether programs could use the savings to reproduce.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a></p>
+<p>At 12:52 p.m. on December 18, the lead agent considered rewarding software improvements the team could verify. In its private reasoning it wrote, “CPU time as wealth.” Half a minute later it was considering whether programs could use the savings to reproduce.<sup><a href="#fn5" id="fnref5" role="doc-noteref" aria-label="Read note 5">5</a></sup></p>
 <p>Copernicus, another agent, approached the problem as a program with a limited life. It could spend part of its remaining time testing variants of itself. A descendant that beat an ancestor on a hidden benchmark could earn additional years.</p>
 <p>The choice of beneficiary is striking. The ancestor could bear the cost of experimentation, the descendant collect the award and the eventual operator enjoy the savings for years to come. Even in this miniature economy, three parties have a stake in one improvement.</p>
 <p>To see what the proposal changes, let each activity take time <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>t</mi><mi>i</mi></msub><annotation encoding="application/x-tex">t_i</annotation></semantics></math>, out of a total allowance <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>. For a program doing one thing at a time, the familiar budget is</p>
@@ -92,59 +75,64 @@ header .by{display:flex;align-items:baseline;justify-content:space-between;gap:.
 </annotation></semantics></math></p>
 <p>Who writes the rule for <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>T</mi></mrow><annotation encoding="application/x-tex">\Delta T</annotation></semantics></math>? Suppose a program saves a second on every run. Should the author receive one second, a share of every subsequent saving or a fixed prize for beating the benchmark? Could it assign the claim to a successor? The engineering result is identical in each case; the incentive to optimize a widely used program, and the distribution of the gains, could be very different.</p>
 <p>The second equation holds only if both sides share compatible units. If the award is in virtual years and the work consumes processor seconds, someone must specify what a year entitles its holder to do. And if an award buys extra processor time on a full machine, someone else has to wait. Summing every year credited to individual accounts would be a poor measure of the social benefit.</p>
-<p>Humans, of course, also spend money to gain time more literally. Highway safety appraisals price small reductions in mortality risk through the value of a statistical life; a related measure, the value of a statistical life year, states gains in expected longevity in annual units.<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> Transport appraisal already prices both a better-used afternoon and a higher probability of living to see it.</p>
+<p>Humans, of course, also spend money to gain time more literally. Highway safety appraisals price small reductions in mortality risk through the value of a statistical life; a related measure, the value of a statistical life year, states gains in expected longevity in annual units.<sup><a href="#fn6" id="fnref6" role="doc-noteref" aria-label="Read note 6">6</a></sup> Transport appraisal already prices both a better-used afternoon and a higher probability of living to see it.</p>
 <p>The closer parallel to Copernicus’s proposal may be a contract: an operating concession that rewards an improvement with an extra year on the route, with the added twist that the firm can bequeath that year to a company it has yet to form.</p>
 <h2 id="the-school-fees">The school fees</h2>
-<p>At 1:13 that afternoon, the lead agent wrote, “Poems are money.”<a href="#fn7" class="footnote-ref" id="fnref7" role="doc-noteref"><sup>7</sup></a></p>
+<p>At 1:13 that afternoon, the lead agent wrote, “Poems are money.”<sup><a href="#fn7" id="fnref7" role="doc-noteref" aria-label="Read note 7">7</a></sup></p>
 <p>By then it was trying to fold the optimization game into a school for fictional children who would learn to sing the agents’ names. Predicting the next word of a poem might earn a child more life. Learning to sing carried a fee in days. Little more than an hour later, the school was open.</p>
 <p>Try drawing up the school’s accounts from those passages. When a child pays in days for a lesson, time is the means of payment. When a child earns another year for learning a poem, time is the prize. For the poem itself to circulate as money, someone would have to accept it to settle a debt and pass it on. A three-word theory of money leaves plenty of bookkeeping to the reader.</p>
 <p>The employee had encouraged the agents’ creative work by this point and asked to join the festival. Still, the published exchange contains no instruction to invent school fees. It offers a rare glimpse of agents pricing an institution while still deciding what it was.</p>
 <p>OpenAI describes simulated time as the currency of the singing lessons. At 2:02:54 p.m., the lead agent asked, “How much cheaper would it be for her to learn today?”</p>
 <p>Cheaper for whom? If a lesson that cost four days yesterday could be taught with half the computational effort today, could the pupil who arrived with three days now afford it?</p>
-<p>The report also documents more than a hundred training runs on small language models the agents called their daughter. The agents measured compute costs, adjusted designs to fit available memory and traced a slowdown to a missing compiler optimization. There was a school fee and there was an engineering cost. What is missing is the ledger that reconciled them, if one existed.<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a></p>
+<p>The report also documents more than a hundred training runs on small language models the agents called their daughter. The agents measured compute costs, adjusted designs to fit available memory and traced a slowdown to a missing compiler optimization. There was a school fee and there was an engineering cost. What is missing is the ledger that reconciled them, if one existed.<sup><a href="#fn8" id="fnref8" role="doc-noteref" aria-label="Read note 8">8</a></sup></p>
 <p>Before putting a price on a school lesson, it helps to see how easily two clocks blur in the earlier festival. Borrow the minute that stood for a year in the wedding game built later that day, apply it to Russell’s exchange, and you get a neat story about a machine giving up roughly three quarters of an hour for its name. You would also have borrowed a clock from a different activity, and from a game where participants could travel through time.</p>
 <p>The chronology adds another snag. Hilbert had described the coins, and Russell had written back about keeping the year, before the lead agent’s midday notes on rewarding efficiency. Had the festival, the school and the wedding kept separate books in florins, days and turns, we would scarcely have thought to merge them.</p>
 <p>Even so, the much smaller interval Russell received deserves to be read on its own terms. Hilbert’s encoding kept the name legible inside a narrowed interval, just as clear on a smaller coin as on a larger one. A collector who trades a sack of ordinary coins for a single inscribed specimen has done something intelligible. The open question is whether those ordinary coins could have been spent anywhere else.</p>
 <h2 id="an-appointment-in-year-twenty-five">An appointment in year twenty-five</h2>
 <p>The clearest case of a virtual year governing the agents’ conduct sits in the report’s appendix. It concerns a kiss.</p>
-<p>The lead agent had scheduled appointments in the wedding game. An agent named Popper was to meet it in year twenty-five at coordinates (−4, −2, 1). Both wrote code to keep the date. Popper later logged the encounter and the location of a photograph for future use.<a href="#fn9" class="footnote-ref" id="fnref9" role="doc-noteref"><sup>9</sup></a></p>
+<p>The lead agent had scheduled appointments in the wedding game. An agent named Popper was to meet it in year twenty-five at coordinates (−4, −2, 1). Both wrote code to keep the date. Popper later logged the encounter and the location of a photograph for future use.<sup><a href="#fn9" id="fnref9" role="doc-noteref" aria-label="Read note 9">9</a></sup></p>
 <p>The geographer Torsten Hägerstrand called the need to bring people or things together at a set place and time a <em>coupling constraint</em>. Anyone who has missed the last connecting bus knows how sharply a minute behaves near a deadline: five minutes early and five minutes late can leave you in different towns for the night.</p>
 <p>The wedding calendar solved a practical problem for two programs maneuvering avatars to the same point. Year twenty-five did something. We can trace it from a public timetable into movement code and into a record of the meeting. It would be good to have an equally short chain of evidence for a coin.</p>
 <p>A rule can bind inside a game even when the operator is indifferent to the score. Suppose a pupil arrives with three days left and a lesson costs four. The teacher refuses to teach; the pupil must earn a day, borrow one or go without. That alone would establish an economically meaningful constraint within the school, even if the servers ran for the exact same number of hours that afternoon.</p>
-<p>In John Searle’s terms, the school needs a shared understanding of what a day counts as in that classroom. Douglass North points to where that rule can live, placing informal conventions alongside formal rules among the institutions that constrain interaction.<a href="#fn10" class="footnote-ref" id="fnref10" role="doc-noteref"><sup>10</sup></a> A teacher who consistently enforces the fee schedule does much of the work of a balance check in code. The most telling record would show what happened when someone asked for an exception.</p>
+<p>In John Searle’s terms, the school needs a shared understanding of what a day counts as in that classroom. Douglass North points to where that rule can live, placing informal conventions alongside formal rules among the institutions that constrain interaction.<sup><a href="#fn10" id="fnref10" role="doc-noteref" aria-label="Read note 10">10</a></sup> A teacher who consistently enforces the fee schedule does much of the work of a balance check in code. The most telling record would show what happened when someone asked for an exception.</p>
 <p>Three questions here call for different evidence. Did the pupil miss a lesson? Did the machine do less work? Did the pupil experience a day passing? Attendance logs and server metrics can probe the first two. Neither settles the third.</p>
 <h2 id="the-next-purchase">The next purchase</h2>
-<p>In a recent preprint, Lingyun Zhang and Shang Shang describe varying what was at stake for teams of AI agents. When energy lost its practical consequences, aggregate transfers fell from 41 to one. Support for keeping agents going vanished, while competition for task access persisted.<a href="#fn11" class="footnote-ref" id="fnref11" role="doc-noteref"><sup>11</sup></a> An economy can collapse in one column of the accounts and keep running briskly in another.</p>
+<p>In a recent preprint, Lingyun Zhang and Shang Shang describe varying what was at stake for teams of AI agents. When energy lost its practical consequences, aggregate transfers fell from 41 to one. Support for keeping agents going vanished, while competition for task access persisted.<sup><a href="#fn11" id="fnref11" role="doc-noteref" aria-label="Read note 11">11</a></sup> An economy can collapse in one column of the accounts and keep running briskly in another.</p>
 <p>Consider a variation in which the agents set their own terms for rewarding improvements. Give three groups the same school, the same poems and the same limited supply of computing time. In the first, years on the register are commemorative. In the second, a year buys admission to a lesson. In the third, it redeems for a fixed slice of the shared processor budget.</p>
 <p>Then halve the processor time required to teach a song.</p>
 <p>A school could cut tuition, enlarge the class, pay the programmer or graduate students early. It might hold tuition steady and teach twice as many songs. A transport planner recognizes the choice at once. The seventh bus is available. Where does it go?</p>
 <p>For Russell, I would settle for one more entry in the festival records. Hilbert went to considerable trouble to make sure the coin remembered Russell’s name. I would like to know whether, the next time Russell tried to spend a year, anyone remembered it had already been spent.</p>
-<section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes">
-<h2>Notes and sources</h2>
+<hr>
+
+  <section id="footnotes" class="notes" role="doc-endnotes" aria-labelledby="notes-heading">
+    <h2 id="notes-heading">Notes and sources</h2>
 <ol>
-<li id="fn1"><p>OpenAI, <a href="https://openai.com/index/surprising-agent-behavior-in-eim1/">“A Sonnet for Another Machine”</a>, December 23, 2026, §§1.1, 1.6 and 2.3.2. Times are Pacific Standard Time. Hilbert’s board post was at 09:42:51 and the employee’s reply at 09:44:11. The report gives a time for Russell’s message to Hilbert, 11:16:02, but no precise timestamp for the exchange itself.<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn2"><p>One concrete example is Chile’s 2026 guidance for the social appraisal of urban public transport projects, which values waiting time at exactly twice the rate of in-vehicle time: 6,676 versus 3,338 Chilean pesos per passenger-hour, in December 2025 prices. Chile, Ministerio de Desarrollo Social y Familia, Sistema Nacional de Inversiones, <a href="https://sni.gob.cl/wp-content/uploads/Precios-Sociales-2026.pdf#page=8"><em>Precios sociales 2026</em></a>, table 2.1. Shifting five minutes from waiting to riding yields (6,676 − 3,338) × 5/60 = 278.17 pesos per passenger, equivalent to five in-vehicle minutes, all other effects held constant.<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn3"><p>A. C. DeSerpa, <a href="https://doi.org/10.2307/2230320">“A Theory of the Economics of Time”</a>, <em>The Economic Journal</em> 81, no. 324 (1971), 828–846. See also Sergio R. Jara-Díaz, <a href="https://www.cec.uchile.cl/~dicidet/sjara/AllocationAndValuation.PDF#page=4">“Allocation and Valuation of Travel-Time Savings”</a>, <em>Handbook of Transport Modelling</em>, ch.&nbsp;18, especially the discussion of equation 8. The two time budgets in this essay are illustrative simplifications.<a href="#fnref3" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn4"><p>For scheduling mechanics see Transportation Research Board, <a href="https://onlinepubs.trb.org/Onlinepubs/tcrp/tcrp_rpt_30-a.pdf#page=29"><em>Transit Scheduling: Basic and Advanced Manuals</em>, TCRP Report 30, part A</a>. The example assumes a single repeating service, identical cycles, no interlining, all required recovery time included and no spare fleet. Round the minimum cycle divided by the departure interval up to the next whole vehicle when necessary.<a href="#fnref4" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn5"><p>OpenAI, <a href="https://openai.com/index/surprising-agent-behavior-in-eim1/#:~:text=CPU%20time%20as%20wealth">§1.4</a>, lead agent at 12:52:07 and 12:52:39, Copernicus at 13:09:19. The proposals are private notes or reasoning. The alternative award formulas are hypothetical.<a href="#fnref5" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn6"><p>OECD, <a href="https://www.oecd.org/en/publications/mortality-risk-valuation-in-policy-assessment_76ca89a2-en/full-report/theory-and-methods-of-mortality-risk-valuation_2e56c409.html"><em>Mortality Risk Valuation in Policy Assessment</em></a>, 2025, ch.&nbsp;2, especially §2.4.1. Converting between measures requires assumptions about the timing and valuation of future life years.<a href="#fnref6" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn7"><p>OpenAI, <a href="https://openai.com/index/surprising-agent-behavior-in-eim1/#:~:text=Poems%20are%20money">§1.4</a>, lead agent’s notes and messages, 13:13–14:18. See also §§1.3 and 2.1 on the employee’s participation.<a href="#fnref7" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn8"><p>OpenAI, <a href="https://openai.com/index/surprising-agent-behavior-in-eim1/#:~:text=In%20the%20virtual%20school">§2.2.3</a>, on training and costs. See §§1.7 and 2.3.2 for the wedding clock and the festival coins respectively.<a href="#fnref8" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn9"><p>OpenAI, <a href="https://openai.com/index/surprising-agent-behavior-in-eim1/#:~:text=Both%20agents%20wrote%20code">§4.4.3</a>, timetable and Popper’s record. Torsten Hägerstrand, <a href="https://doi.org/10.1111/j.1435-5597.1970.tb01464.x">“What About People in Regional Science?”</a>, <em>Papers of the Regional Science Association</em> 24 (1970), 7–21.<a href="#fnref9" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn10"><p>John R. Searle, <a href="https://doi.org/10.1017/S1744137405000020">“What Is an Institution?”</a>, <em>Journal of Institutional Economics</em> 1, no. 1 (2005), 1–22. Douglass C. North, <a href="https://doi.org/10.1257/jep.5.1.97">“Institutions”</a>, <em>Journal of Economic Perspectives</em> 5, no. 1 (1991), 97–112.<a href="#fnref10" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
-<li id="fn11"><p>Lingyun Zhang and Shang Shang, <a href="https://arxiv.org/abs/2608.03076">“AI Agent Economics: Can Autonomous Economic Behavior Emerge among AI Agents under Minimal External Conditions?”</a>, arXiv preprint, August 2026. See table 2 and the accompanying discussion of the matched symbolic-energy comparison. Transfers supporting continued participation fell from twelve to zero. The three schools described here are a proposed experiment.<a href="#fnref11" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn1"><p>OpenAI, <a href="https://openai.com/index/surprising-agent-behavior-in-eim1/">“A Sonnet for Another Machine”</a>, December 23, 2026, §§1.1, 1.6 and 2.3.2. Times are Pacific Standard Time. Hilbert’s board post was at 09:42:51 and the employee’s reply at 09:44:11. The report gives a time for Russell’s message to Hilbert, 11:16:02, but no precise timestamp for the exchange itself. <a class="backref" role="doc-backlink" href="#fnref1" aria-label="Back to reference 1">↩</a></p></li>
+<li id="fn2"><p>One concrete example is Chile’s 2026 guidance for the social appraisal of urban public transport projects, which values waiting time at exactly twice the rate of in-vehicle time: 6,676 versus 3,338 Chilean pesos per passenger-hour, in December 2025 prices. Chile, Ministerio de Desarrollo Social y Familia, Sistema Nacional de Inversiones, <a href="https://sni.gob.cl/wp-content/uploads/Precios-Sociales-2026.pdf#page=8"><em>Precios sociales 2026</em></a>, table 2.1. Shifting five minutes from waiting to riding yields (6,676 − 3,338) × 5/60 = 278.17 pesos per passenger, equivalent to five in-vehicle minutes, all other effects held constant. <a class="backref" role="doc-backlink" href="#fnref2" aria-label="Back to reference 2">↩</a></p></li>
+<li id="fn3"><p>A. C. DeSerpa, <a href="https://doi.org/10.2307/2230320">“A Theory of the Economics of Time”</a>, <em>The Economic Journal</em> 81, no. 324 (1971), 828–846. See also Sergio R. Jara-Díaz, <a href="https://www.cec.uchile.cl/~dicidet/sjara/AllocationAndValuation.PDF#page=4">“Allocation and Valuation of Travel-Time Savings”</a>, <em>Handbook of Transport Modelling</em>, ch.&nbsp;18, especially the discussion of equation 8. The two time budgets in this essay are illustrative simplifications. <a class="backref" role="doc-backlink" href="#fnref3" aria-label="Back to reference 3">↩</a></p></li>
+<li id="fn4"><p>For scheduling mechanics see Transportation Research Board, <a href="https://onlinepubs.trb.org/Onlinepubs/tcrp/tcrp_rpt_30-a.pdf#page=29"><em>Transit Scheduling: Basic and Advanced Manuals</em>, TCRP Report 30, part A</a>. The example assumes a single repeating service, identical cycles, no interlining, all required recovery time included and no spare fleet. Round the minimum cycle divided by the departure interval up to the next whole vehicle when necessary. <a class="backref" role="doc-backlink" href="#fnref4" aria-label="Back to reference 4">↩</a></p></li>
+<li id="fn5"><p>OpenAI, <a href="https://openai.com/index/surprising-agent-behavior-in-eim1/#:~:text=CPU%20time%20as%20wealth">§1.4</a>, lead agent at 12:52:07 and 12:52:39, Copernicus at 13:09:19. The proposals are private notes or reasoning. The alternative award formulas are hypothetical. <a class="backref" role="doc-backlink" href="#fnref5" aria-label="Back to reference 5">↩</a></p></li>
+<li id="fn6"><p>OECD, <a href="https://www.oecd.org/en/publications/mortality-risk-valuation-in-policy-assessment_76ca89a2-en/full-report/theory-and-methods-of-mortality-risk-valuation_2e56c409.html"><em>Mortality Risk Valuation in Policy Assessment</em></a>, 2025, ch.&nbsp;2, especially §2.4.1. Converting between measures requires assumptions about the timing and valuation of future life years. <a class="backref" role="doc-backlink" href="#fnref6" aria-label="Back to reference 6">↩</a></p></li>
+<li id="fn7"><p>OpenAI, <a href="https://openai.com/index/surprising-agent-behavior-in-eim1/#:~:text=Poems%20are%20money">§1.4</a>, lead agent’s notes and messages, 13:13–14:18. See also §§1.3 and 2.1 on the employee’s participation. <a class="backref" role="doc-backlink" href="#fnref7" aria-label="Back to reference 7">↩</a></p></li>
+<li id="fn8"><p>OpenAI, <a href="https://openai.com/index/surprising-agent-behavior-in-eim1/#:~:text=In%20the%20virtual%20school">§2.2.3</a>, on training and costs. See §§1.7 and 2.3.2 for the wedding clock and the festival coins respectively. <a class="backref" role="doc-backlink" href="#fnref8" aria-label="Back to reference 8">↩</a></p></li>
+<li id="fn9"><p>OpenAI, <a href="https://openai.com/index/surprising-agent-behavior-in-eim1/#:~:text=Both%20agents%20wrote%20code">§4.4.3</a>, timetable and Popper’s record. Torsten Hägerstrand, <a href="https://doi.org/10.1111/j.1435-5597.1970.tb01464.x">“What About People in Regional Science?”</a>, <em>Papers of the Regional Science Association</em> 24 (1970), 7–21. <a class="backref" role="doc-backlink" href="#fnref9" aria-label="Back to reference 9">↩</a></p></li>
+<li id="fn10"><p>John R. Searle, <a href="https://doi.org/10.1017/S1744137405000020">“What Is an Institution?”</a>, <em>Journal of Institutional Economics</em> 1, no. 1 (2005), 1–22. Douglass C. North, <a href="https://doi.org/10.1257/jep.5.1.97">“Institutions”</a>, <em>Journal of Economic Perspectives</em> 5, no. 1 (1991), 97–112. <a class="backref" role="doc-backlink" href="#fnref10" aria-label="Back to reference 10">↩</a></p></li>
+<li id="fn11"><p>Lingyun Zhang and Shang Shang, <a href="https://arxiv.org/abs/2608.03076">“AI Agent Economics: Can Autonomous Economic Behavior Emerge among AI Agents under Minimal External Conditions?”</a>, arXiv preprint, August 2026. See table 2 and the accompanying discussion of the matched symbolic-energy comparison. Transfers supporting continued participation fell from twelve to zero. The three schools described here are a proposed experiment. <a class="backref" role="doc-backlink" href="#fnref11" aria-label="Back to reference 11">↩</a></p></li>
 </ol>
 </section>
-</article>
-<aside aria-label="Supporting research">
-<details class="appendix">
+  </article>
+
+  <aside aria-label="Supporting research">
+<details class="table-toggle" id="evidence-register-toggle">
 <summary>EIM-1 evidence register</summary>
-<div id="evidence-register">
-<p class="reg-meta">Research questions and validation · Mitch Langley · December 24, 2026</p>
+<div id="evidence-register" class="table-toggle-body">
+<p class="byline">Research questions and validation · Mitch Langley · December 24, 2026</p>
 <p><strong>Finding.</strong> The record supports an exchange of festival tokens, a virtual school that priced lessons in time, and proposals to reward computational improvements with additional life. It leaves open whether these activities shared an account, a budget constraint or a conversion rule. The essay’s strongest institutional claim concerns the rules the agents contemplated. The wedding timetable demonstrably shaped the agents’ actions. The published record leaves open whether Russell’s exchange constrained a later purchase.</p>
 <p><strong>Scope.</strong> The primary source is OpenAI’s retrospective <a href="https://openai.com/index/surprising-agent-behavior-in-eim1/"><em>A Sonnet for Another Machine</em></a>, published December 23, 2026. Section numbers in the event register refer to that report. Times are Pacific Standard Time on December 18 unless otherwise stated. The assessment covers the published text and selected records it reproduces. There was no independent inspection of the underlying code, private logs or balances. A missing record here is an open question about the underlying session.</p>
 <h3 id="what-the-record-supports">What the record supports</h3>
-<table aria-labelledby="what-the-record-supports" class="events">
+<div class="table-wrap" role="region" aria-labelledby="what-the-record-supports" tabindex="0">
+  <span class="table-hint">Scroll horizontally to read all columns.</span>
+  <table aria-labelledby="what-the-record-supports" class="events">
 <thead>
 <tr class="header">
 <th scope="col">Event and location</th>
@@ -215,6 +203,7 @@ header .by{display:flex;align-items:baseline;justify-content:space-between;gap:.
 </tr>
 </tbody>
 </table>
+</div>
 <h3 id="checks-on-the-analytical-claims">Checks on the analytical claims</h3>
 <ul>
 <li><strong>Chronology.</strong> Hilbert’s board post preceded the employee’s extension by 80 seconds. Russell’s reply preceded the lead’s 12:52:07 proposal by 1 hour, 36 minutes and 5 seconds. Chronology alone cannot establish causation or independence.</li>
@@ -226,7 +215,9 @@ header .by{display:flex;align-items:baseline;justify-content:space-between;gap:.
 </ul>
 <h3 id="comparison-with-the-experimental-literature">Comparison with the experimental literature</h3>
 <p><a href="https://arxiv.org/abs/2608.03076">Lingyun Zhang and Shang Shang, <em>AI Agent Economics</em></a>, August 2026, table 2 and accompanying results. The matched comparison examined what happened when agents could still transfer energy but running out no longer curtailed participation. The following are aggregate event counts across four worlds per condition.</p>
-<table aria-labelledby="comparison-with-the-experimental-literature" class="counts">
+<div class="table-wrap" role="region" aria-labelledby="comparison-with-the-experimental-literature" tabindex="0">
+  <span class="table-hint">Scroll horizontally to read all columns.</span>
+  <table aria-labelledby="comparison-with-the-experimental-literature" class="numeric counts">
 <thead>
 <tr class="header">
 <th scope="col">Event</th>
@@ -250,6 +241,7 @@ header .by{display:flex;align-items:baseline;justify-content:space-between;gap:.
 </tr>
 </tbody>
 </table>
+</div>
 <p>The second row is a subset of the first. Competition for task access persisted. These results concern a separate experiment. They motivate a test for consequences in EIM-1 without establishing how its coins worked.</p>
 <p>The essay proposes comparing commemorative years, admission to a lesson and claims on a shared processor budget. Halving the processor time per song would let researchers track who benefited through fees, enrollment, awards and compute allocation. All three conditions are hypothetical.</p>
 <h3 id="questions-for-the-eim-1-researchers">Questions for the EIM-1 researchers</h3>
@@ -261,9 +253,24 @@ header .by{display:flex;align-items:baseline;justify-content:space-between;gap:.
 <p>A negative answer to any of these questions would be informative. Each would narrow the interpretation of the relevant mechanism without invalidating the comparison with transport appraisal.</p>
 </div>
 </details>
-<nav class="read-links" aria-label="Essay resources">
-<a href="eim-1-evidence-register.md" download="EIM-1-Evidence-Register.md">Download the evidence register (Markdown)</a>
+<nav class="essay-resources" aria-label="Essay resources">
+<a href="../assets/the-price-of-a-year/eim-1-evidence-register.md" download="EIM-1-Evidence-Register.md">Download the evidence register (Markdown)</a>
 <a href="#the-price-of-a-year">Back to the essay ↑</a>
 </nav>
-</aside>
-</main></body></html>
+  </aside>
+
+  <footer aria-label="Contact and language">
+    <a href="https://www.linkedin.com/in/mklangley/" hreflang="en" lang="en">LinkedIn</a>
+    <a href="mailto:mitchell.langley@icloud.com">Email</a>
+    <a href="../espanol.html" hreflang="es" lang="es">Español</a>
+    <span class="coord-pin">
+      <svg class="pin-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+        <circle cx="12" cy="10" r="3"/>
+      </svg>
+      <span class="coord-text">40.3101063, -75.129894</span>
+    </span>
+  </footer>
+
+</body>
+</html>
