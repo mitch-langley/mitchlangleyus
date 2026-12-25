@@ -68,6 +68,7 @@ assets/other/.route-cache/
 *.docx
 *.pptx
 *.md
+!/essays/the-price-of-a-year/eim-1-evidence-register.md
 assets/photography/stgo-contrasts/_originals/
 assets/photography/stgo-contrasts/color/
 assets/photography/stgo-contrasts/unused/
