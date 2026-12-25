@@ -18,72 +18,11 @@
   <meta property="og:url" content="https://mitchlangley.us/field-notes/">
   <meta name="twitter:card" content="summary">
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../assets/site.css">
-
-  <style>
-    /* Field Notes index: page-specific styles. */
-
-    .fn-home {
-      margin-block-end: 2rem;
-      font-size: 1rem;
-    }
-
-    .fn-intro {
-      margin-block-end: 2rem;
-    }
-
-    .fn-entry {
-      padding-block: 1.5rem;
-      border-block-start: 1px solid
-        color-mix(in srgb, var(--ink) 18%, transparent);
-    }
-
-    .fn-entry h2 {
-      margin-block: 0.5rem 0.65rem;
-      font-size: clamp(1.4rem, 3vw, 1.75rem);
-      font-weight: 600;
-      line-height: 1.3;
-      letter-spacing: -0.015em;
-      text-wrap: balance;
-    }
-
-    .fn-meta {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont,
-                   'Segoe UI', sans-serif;
-      font-size: 0.8125rem;
-      font-weight: 400;
-      font-variant-numeric: tabular-nums;
-      color: color-mix(in srgb, var(--ink) 70%, var(--surface));
-    }
-
-    .fn-entry p + .fn-meta {
-      margin-block-start: 0.75rem;
-    }
-
-    .fn-work-list {
-      list-style: none;
-      margin-block: 1rem 0;
-      padding-inline-start: 0;
-    }
-
-    .fn-work-list li {
-      line-height: 1.5;
-    }
-
-    .fn-work-list li + li {
-      margin-block-start: 0.65rem;
-    }
-
-    .fn-work-type {
-      font-size: 0.9em;
-      color: color-mix(in srgb, var(--ink) 75%, var(--surface));
-    }
-
-    .fn-archive {
-      border-block-end: 1px solid
-        color-mix(in srgb, var(--ink) 18%, transparent);
-    }
-  </style>
+  <link rel="stylesheet" href="../assets/field-notes.css">
 
   <script type="application/ld+json">
   {
@@ -99,6 +38,25 @@
       "url": "https://mitchlangley.us/"
     },
     "hasPart": [
+      {
+        "@type": "Article",
+        "headline": "Zoning for Electric Bus Charging Facilities",
+        "url": "https://mitchlangley.us/field-notes/004-electric-bus-zoning.html",
+        "datePublished": "2026-12-22",
+        "inLanguage": "en-US",
+        "translationOfWork": {
+          "@type": "Article",
+          "headline": "La factibilidad urbanística de los centros de carga",
+          "url": "https://mitchlangley.us/field-notes/004-factibilidad-urbanistica-cdc.html",
+          "inLanguage": "es-CL"
+        }
+      },
+      {
+        "@type": "Article",
+        "headline": "The Queue Before the Grid",
+        "url": "https://mitchlangley.us/field-notes/003-queue-before-the-grid.html",
+        "datePublished": "2026-12-16"
+      },
       {
         "@type": "CreativeWork",
         "name": "Selected Work from Chile",
@@ -146,7 +104,7 @@
   </script>
 </head>
 
-<body>
+<body class="field-notes">
 
   <main id="main">
 
@@ -168,6 +126,51 @@
       <article class="fn-entry">
 
         <p class="fn-meta">
+          004 / <time datetime="2026-12-22">December 22, 2026</time>
+        </p>
+
+        <h2>
+          <a href="004-electric-bus-zoning.html" hreflang="en">
+            Zoning for Electric Bus Charging Facilities
+          </a>
+        </h2>
+
+        <p>
+          How planning for 50 buses per yard shapes routes and schedules outside Santiago.
+        </p>
+
+        <p class="fn-meta">
+          Chile · <a href="004-factibilidad-urbanistica-cdc.html" hreflang="es" lang="es">Leer en español</a>
+        </p>
+
+      </article>
+
+      <article class="fn-entry">
+
+        <p class="fn-meta">
+          003 / <time datetime="2026-12-16">December 16, 2026</time>
+        </p>
+
+        <h2>
+          <a href="003-queue-before-the-grid.html">
+            The Queue Before the Grid
+          </a>
+        </h2>
+
+        <p>
+          Why growing electrical demand requires better connection
+          assessments, not just more infrastructure.
+        </p>
+
+        <p class="fn-meta">
+          United States and Chile
+        </p>
+
+      </article>
+
+      <article class="fn-entry">
+
+        <p class="fn-meta">
           002 / Chile · 2025–2026
         </p>
 
@@ -184,22 +187,22 @@
 
           <li>
             <a href="chile-zoning/due-diligence.html">Finding a Viable Site for Copiapó’s Electric Bus Fleet</a>
-            <span class="fn-work-type">— Site due diligence and development strategy</span>
+            <span class="fn-work-type">· Site due diligence and development strategy</span>
           </li>
 
           <li>
             <a href="chile-zoning/zoning-feasibility.html">Electric Bus Charging in Coronel</a>
-            <span class="fn-work-type">— Land use and zoning analysis</span>
+            <span class="fn-work-type">· Land use and zoning analysis</span>
           </li>
 
           <li>
             <a href="chile-zoning/legal-statutory.html">Supplementing an Electric Bus Operating Subsidy</a>
-            <span class="fn-work-type">— Public finance and administrative law memorandum</span>
+            <span class="fn-work-type">· Public finance and administrative law memorandum</span>
           </li>
 
           <li>
             <a href="chile-zoning/rezoning-memorandum.html">Rezoning and Administrative Recourse at Fundo Las Ulloas</a>
-            <span class="fn-work-type">— Zoning and permitting memorandum</span>
+            <span class="fn-work-type">· Zoning and permitting memorandum</span>
           </li>
 
         </ul>

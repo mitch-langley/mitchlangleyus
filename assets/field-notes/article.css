@@ -1,0 +1,99 @@
+/* Article layout shared by the English and Spanish editions. */
+@layer field-notes {
+  .report-skip:not(:focus) {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .report-nav { margin-block-end: 2rem; font-size: 1rem; }
+  .report h1 { margin-block-end: .75rem; }
+  .report h1 span, .report-byline time { display: inline-block; }
+
+  .report-language {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: .125rem;
+    padding: .125rem;
+    margin-block-end: 1rem;
+    border: 1px solid color-mix(in srgb, var(--ink, #1c1c1c) 30%, transparent);
+    border-radius: 2rem;
+    font: 500 .8125rem/1.25 system-ui, sans-serif;
+    vertical-align: top;
+  }
+
+  .report-language a {
+    position: relative;
+    padding: .45rem .95rem;
+    border-radius: inherit;
+    text-decoration: none;
+  }
+
+  /* Extend the touch target without making the control taller. */
+  .report-language a::after {
+    content: "";
+    position: absolute;
+    inset: -.45rem 0;
+  }
+
+  .report-language a[aria-current] {
+    color: var(--surface, #f4f6f8);
+    background: var(--ink, #1c1c1c);
+    font-weight: 650;
+  }
+
+  .report-language a:not([aria-current]):hover {
+    background: color-mix(in srgb, var(--ink, #1c1c1c) 8%, transparent);
+  }
+
+  .report-language a:focus-visible { outline-offset: .2rem; }
+
+  .report-byline {
+    margin-block-start: .75rem;
+    font-size: .875rem;
+    color: color-mix(in srgb, var(--ink, #1c1c1c) 75%, var(--surface, #f4f6f8));
+  }
+
+  .report-metadata { margin-block: .25rem; }
+  .report-body { margin-block-start: 2rem; }
+  .report-body p:lang(es), .report-subtitle:lang(es) { text-align: justify; }
+  .report-body [id] { scroll-margin-block-start: 1.25rem; }
+
+  .report h2 {
+    margin-block: 2rem .65rem;
+    font-size: clamp(1.4rem, 3vw, 1.75rem);
+    font-weight: 600;
+    line-height: 1.3;
+    letter-spacing: -.015em;
+    text-wrap: balance;
+  }
+
+  .report-contents { margin-block: 1.5rem; }
+  .report-contents summary { width: fit-content; cursor: pointer; }
+  .report-contents ol { margin-block-start: .5rem; }
+  .report sup { font-size: .75em; line-height: 0; }
+
+  .report-sources {
+    margin-block-start: 2.5rem;
+    border-block-start: 1px solid color-mix(in srgb, var(--ink, #1c1c1c) 25%, transparent);
+    font-size: .875rem;
+    overflow-wrap: anywhere;
+  }
+
+  .report-sources li { margin-block-end: .75rem; }
+  .report-end-nav { margin-block-start: 2rem; font-size: .875rem; }
+
+  @media forced-colors: active {
+    .report-language a[aria-current] { outline: 1px solid; }
+  }
+
+  @media print {
+    .report-skip, .report-nav, .report-language, .report-contents,
+    .report-end-nav, .report-sources a[href^="#"], footer { display: none; }
+    .report :is(h1, h2) { break-after: avoid; }
+    .report-sources li { break-inside: avoid; }
+  }
+}
